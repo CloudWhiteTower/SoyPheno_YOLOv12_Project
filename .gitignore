@@ -1,0 +1,63 @@
+# ===========================
+# SoyPheno_YOLOv12_Project .gitignore
+# ===========================
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+*.whl
+
+# ---------- 虚拟环境 ----------
+.venv/
+venv/
+env/
+ENV/
+
+# ---------- 数据集（体积大，不入库） ----------
+data/raw/
+data/processed/
+data/annotations/
+!data/raw/DIR_README.md
+!data/processed/DIR_README.md
+!data/annotations/DIR_README.md
+
+# ---------- 训练输出（权重、日志、曲线等） ----------
+runs/
+!runs/DIR_README.md
+*.pt
+*.pth
+*.onnx
+*.engine
+*.torchscript
+
+# ---------- 第三方依赖（原版 yolov12 仓库，建议用 submodule 管理） ----------
+third_party/yolov12/
+!third_party/yolov12/DIR_README.md
+
+# ---------- Jupyter Notebook ----------
+.ipynb_checkpoints/
+*.ipynb_metadata/
+
+# ---------- IDE / 编辑器 ----------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ---------- 系统 / 杂项 ----------
+*.log
+*.tmp
+*.bak
+*.cache
+wandb/
+mlruns/
+lightning_logs/
