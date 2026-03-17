@@ -29,12 +29,17 @@ data/annotations/
 
 # ---------- 训练输出（权重、日志、曲线等） ----------
 runs/
+weights/
 !runs/DIR_README.md
 *.pt
 *.pth
 *.onnx
 *.engine
 *.torchscript
+
+# ---------- 小工具（一次性脚本，不入库） ----------
+tools/
+!tools/DIR_README.md
 
 # ---------- 第三方依赖（原版 yolov12 仓库，建议用 submodule 管理） ----------
 third_party/yolov12/
