@@ -1,0 +1,14 @@
+# YOLO Dataset Configuration
+# PodSegDataset
+
+path: /Users/cloud/code/CodeRepository/python/yolov12_new/SoyPheno_YOLOv12_Project/data/annotations/PodSegDataset
+train: images/train
+val: images/val
+test: images/test
+
+# 类别数
+nc: 1
+
+# 类别名称
+names:
+  0: pod
