@@ -1,7 +1,8 @@
 # YOLO Dataset Configuration
 # PodSegDataset
+# 注意：从项目根目录运行训练时，此配置有效
 
-path: /Users/cloud/code/CodeRepository/python/yolov12_new/SoyPheno_YOLOv12_Project/data/annotations/PodSegDataset
+path: data/annotations/PodSegDataset
 train: images/train
 val: images/val
 test: images/test

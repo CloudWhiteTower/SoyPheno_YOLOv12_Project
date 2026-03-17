@@ -6,6 +6,55 @@
 
 基于 YOLOv12 的大豆表型识别项目，用于检测大豆荚果（pod）。
 
+## 路径规范
+
+### 核心原则
+所有路径必须使用**相对路径**，确保项目可迁移到不同环境。
+
+### Python 脚本中的路径
+```python
+from pathlib import Path
+
+# 获取项目根目录（推荐方式）
+PROJECT_ROOT = Path(__file__).parent.parent.resolve()
+
+# 相对路径示例
+DATA_CONFIG = PROJECT_ROOT / 'data/pod_dataset.yaml'
+WEIGHTS_PATH = PROJECT_ROOT / 'weights/yolov12n-seg.pt'
+OUTPUT_DIR = PROJECT_ROOT / 'runs/segment/train_pod'
+```
+
+### Jupyter Notebook 中的路径
+```python
+from pathlib import Path
+
+# 注意：Jupyter 中 __file__ 可能不存在，使用以下方式
+import os
+PROJECT_ROOT = Path(os.getcwd())  # 确保从项目根目录运行
+
+# 或使用相对路径（从项目根目录运行）
+PROJECT_ROOT = Path('.').resolve()
+```
+
+### 数据集配置 YAML
+```yaml
+# data/pod_dataset.yaml
+path: data/annotations/PodSegDataset  # 相对于项目根目录
+train: images/train
+val: images/val
+test: images/test
+```
+
+### 重要提示
+- **从项目根目录运行所有命令**
+- Jupyter notebook 必须在项目根目录打开，或设置正确的运行目录
+- 训练/推理命令示例：
+  ```bash
+  # 从项目根目录运行
+  cd /path/to/SoyPheno_YOLOv12_Project
+  conda run -n yolov12 jupyter notebook
+  ```
+
 ## 代码规范
 
 ### Python
